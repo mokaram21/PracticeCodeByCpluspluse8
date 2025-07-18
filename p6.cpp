@@ -1,0 +1,42 @@
+#include <iostream>
+#include <string>
+
+using namespace std;
+
+bool IsLeapYear(short Year)
+{
+    return ((Year % 4 == 0 && Year % 100 != 0) || (Year % 400 == 0)) ? true : false;
+}
+short NumberOfDaysInAMonth(short Month, short Year)
+{
+    int arr[] = {31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31};
+    return (IsLeapYear(Year) && Month == 2) ? arr[Month - 1] + 1 : arr[Month - 1];
+}
+short NumberOfHoursInAMonth(short Month, short Year) { return NumberOfDaysInAMonth(Month, Year) * 24; }
+int NumberOfMinutesInAMonth(short Month, short Year) { return NumberOfHoursInAMonth(Month, Year) * 60; }
+int NumberOfSecondsInAMonth(short Month, short Year) { return NumberOfMinutesInAMonth(Month, Year) * 60; }
+short ReadYear()
+{
+    short Year;
+    cout << "\nPlease enter a year to check? ";
+    cin >> Year;
+    return Year;
+}
+
+short ReadMonth()
+{
+    short Month;
+    cout << "\nPlease enter a Month to check? ";
+    cin >> Month;
+    return Month;
+}
+int main()
+{
+    short Year = ReadYear();
+    short Month = ReadMonth();
+    cout << "\nNumber of Days    in Month [" << Month << "] is " << NumberOfDaysInAMonth(Month, Year);
+    cout << "\nNumber of Hours   in Month [" << Month << "] is " << NumberOfHoursInAMonth(Month, Year);
+    cout << "\nNumber of Minutes in Month [" << Month << "] is " << NumberOfMinutesInAMonth(Month, Year);
+    cout << "\nNumber of Seconds in Month [" << Month << "] is " << NumberOfSecondsInAMonth(Month, Year);
+    return 0;
+}
